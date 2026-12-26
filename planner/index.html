@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="NEO Planner">
+<meta name="theme-color" content="#04083a"><meta name="format-detection" content="telephone=no">
+<title>NEO Planner</title>
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="img/icone-180.png"><link rel="icon" href="img/icone-192.png">
+<link rel="stylesheet" href="movel.css">
+</head>
+<body class="em-inicio">
+<section id="cena" aria-label="Projeto em 3D"></section>
+<header id="topo">
+  <button id="volta" aria-label="Meus projetos"></button><button id="nome" aria-label="Mudar o nome do projeto"></button>
+  <button id="desfaz" aria-label="Desfazer"></button><button id="enviar">Enviar</button>
+</header>
+<nav id="lateral" aria-label="Vistas"></nav>
+<main id="inicio"></main>
+<div id="cartao" hidden></div>
+<form id="barra" autocomplete="off"><textarea id="texto" rows="1" enterkeyhint="send" aria-label="Diga o que fazer" placeholder="Fale ou escreva"></textarea><button type="submit" id="vai" aria-label="Fazer" hidden></button><button type="button" id="mic" aria-label="Falar"></button></form>
+<div id="ouvindo" hidden></div>
+<div id="folha" hidden></div>
+<input type="file" id="arquivo" hidden>
+<script type="module" src="movel.js"></script>
+</body>
+</html>
