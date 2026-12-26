@@ -1,5 +1,5 @@
 // Guarda o aplicativo no aparelho para abrir sem internet. A versão e a lista são preenchidas na montagem.
-const NOME = 'neo-planner-6c065617a3', ARQUIVOS = ["./","movel.js","movel.css","app.webmanifest","img/figtree.woff2","img/logo.png","img/icone-180.png","img/icone-192.png"];
+const NOME = 'neo-planner-a873e1ae1f', ARQUIVOS = ["./","movel.js","movel.css","app.webmanifest","img/figtree.woff2","img/logo.png","img/icone-180.png","img/icone-192.png"];
 self.addEventListener('install', e => e.waitUntil(caches.open(NOME).then(c => c.addAll(ARQUIVOS.map(a => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('neo-planner-') && k !== NOME).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => { const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return; e.respondWith(caches.match(e.request, { ignoreSearch: true, cacheName: NOME }).then(r => r || fetch(e.request).then(q => { if (q.ok && u.pathname.includes('/img/')) { const c = q.clone(); caches.open(NOME).then(k => k.put(e.request, c)); } return q; }).catch(() => e.request.mode === 'navigate' ? caches.match('./', { cacheName: NOME }) : Response.error()))); });
