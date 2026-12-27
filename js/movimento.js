@@ -36,38 +36,41 @@ class Palco {
     this.passo = Math.max(380, vista * this.compasso); const st = TOPO + vista - this.h; this.fixo.style.height = this.h + 'px'; this.fixo.style.top = st + 'px'; this.trilho.style.height = this.h + this.passo * (this.passos - 1 + .3) + 'px'; this.st = st; this.medeCenas?.(this);
   }
   posiciona() { if (this.ligado) this.ini = topoDe(this.trilho) - this.st; }
-  desmonta() { this.cenas.forEach(c => { limpa(c); c.style.height = ''; $$('[style]', c).forEach(e => { if (e.style.transform || e.style.opacity || e.style.zoom) { limpa(e); e.style.zoom = ''; } }); if (c.matches('section')) c.style.removeProperty('--fundo'); }); }
-  vai(i, modo) { scrollTo({ top: this.ini + this.passo * i + (i ? 4 : 0), behavior: modo || 'smooth' }); }
-  quadro(y) { if (!this.ligado) return; const ad = this.primeiraAlta ? Math.min(this.ini, 160) : 0, f0 = (y - this.ini + ad) / (this.passo + ad), p = lim(f0 < 1 ? f0 : (y - this.ini) / this.passo, 0, this.passos - 1), i = Math.min(this.passos - 2, Math.floor(p)), [a, b] = this.pausa(i), t = macio(faixa(p - i, a, b)); if (this.ult === i + t) return; this.ult = i + t; this.desenha(i, t, this); }
+  desmonta() { this.cenas.forEach(c => { limpa(c); c.style.height = ''; $$('[style]', c).forEach(e => { if (e._some !== undefined) { e._some = undefined; e.style.visibility = ''; } if (e.style.transform || e.style.opacity || e.style.zoom) { limpa(e); e.style.zoom = ''; } });  }); }
+  vai(i, modo) { irPara(this.ini + this.passo * i + (i ? 4 : 0), modo === 'instant'); }
+  quadro(y) { if (!this.ligado) return; const perto = y > this.ini - tela * 1.5 && y < this.ini + this.passo * this.passos + tela; if (perto !== this.perto) { this.perto = perto; this.trilho.classList.toggle('perto', perto); } const ad = this.primeiraAlta ? Math.min(this.ini, 160) : 0, f0 = (y - this.ini + ad) / (this.passo + ad), p = lim(f0 < 1 ? f0 : (y - this.ini) / this.passo, 0, this.passos - 1), i = Math.min(this.passos - 2, Math.floor(p)), [a, b] = this.pausa(i), t = macio(faixa(p - i, a, b)); if (this.ult === i + t) return; this.ult = i + t; this.desenha(i, t, this); }
 }
 /** Texto que sobe e some, ou que chega de baixo, uma linha depois da outra. t: 0 fora, 1 no lugar. */
 const linhas = (els, t, dy) => els.forEach((e, k) => { const q = solta(faixa(t, k * .12, .55 + k * .12)); pinta(e, q > .999 ? '' : `translate3d(0,${(dy * (1 - q)).toFixed(1)}px,0)`, q); });
-const cubo = (el, ang, tam, eixo, longe = 0) => pinta(el, Math.abs(ang) < .01 ? '' : `perspective(1700px) translateZ(${(-tam / 2 - longe).toFixed(1)}px) rotate${eixo}(${ang.toFixed(2)}deg) translateZ(${tam / 2}px)`, Math.abs(ang) > 89.5 ? 0 : 1);
+const cubo = (el, ang, tam, eixo, longe = 0) => { const some = Math.abs(ang) > 89.5; if (el._some !== some) { el._some = some; el.style.visibility = some ? 'hidden' : 'visible'; } if (some) return; pinta(el, Math.abs(ang) < .01 ? '' : `perspective(1700px) translateZ(${(-tam / 2 - longe).toFixed(1)}px) rotate${eixo}(${ang.toFixed(2)}deg) translateZ(${tam / 2}px)`); };
 
 const hero = $('.hero'), redes = $('#redes');
 if (hero && redes) {
-  const quadro = $('.quadro', redes), apps = $$('.app', quadro), faces = document.createElement('div'), abas = $$('.aba', redes), textoH = [...$('.w>div', hero).children], cartao = $('.solto', hero); faces.className = 'faces'; let A, B, el, atual = -1;
+  const quadro = $('.quadro', redes), apps = $$('.app', quadro), faces = document.createElement('div'), abas = $$('.aba', redes), textoH = [...$('.w>div', hero).children], cartao = $('.solto', hero); faces.className = 'faces'; let A, B, el, atual = -1, hF = 0, foto = null, fotoOk = false; const malha = document.createElement('div'); malha.className = 'malha'; hero.prepend(malha);
+  if (innerWidth > 760) { foto = new Image(); foto.className = 'foto'; foto.alt = ''; foto.src = 'assets/neo-central-painel.webp'; foto.decode().then(() => { fotoOk = true; pl.ult = null; }, () => {}); $('.janela', hero).append(foto); }
+  const vivo = $('.janela .nc', hero); let naFoto = false;
   const textoR = [$('h2', redes), $('[role=tablist]', redes), $('.mais', redes)];
   const escolhe = n => { if (n === atual) return; atual = n; abas.forEach((b, i) => { b.setAttribute('aria-selected', i === n); b.tabIndex = i === n ? 0 : -1; apps[i].hidden = i !== n; }); };
   const pl = new Palco({ classe: 'abertura', cenas: [hero, redes], passos: 4, compasso: .95, ancoras: { redes: 1 }, pausa: i => i ? [.22, .82] : [.02, .86],
-    mede(s) { const f = s.fixo.getBoundingClientRect(), r = e => { const q = e.getBoundingClientRect(); return { x: q.left - f.left + q.width / 2, y: q.top - f.top + q.height / 2, w: q.width, h: q.height }; }; el = innerWidth > 1120 ? $('.janela', hero) : $('.vit', hero); A = r(el); B = r(quadro); atual = -1; s.ult = null; },
+    mede(s) { const f = s.fixo.getBoundingClientRect(), r = e => { const q = e.getBoundingClientRect(); return { x: q.left - f.left + q.width / 2, y: q.top - f.top + q.height / 2, w: q.width, h: q.height }; }; el = innerWidth > 1120 ? $('.janela', hero) : $('.vit', hero); A = r(el); B = r(quadro); hF = faces.offsetHeight; atual = -1; s.ult = null; },
     desenha(i, t) {
       const g = i ? 1 : t, x = mix(A.x, B.x, g), y = mix(A.y, B.y, g), alt = mix(A.h, B.h, g), funda = Math.sin(g * Math.PI);
-      linhas(textoH, 1 - faixa(g, 0, .55), -70); hero.style.setProperty('--fundo', (1 - faixa(g, .25, .85)).toFixed(3));
+      linhas(textoH, 1 - faixa(g, 0, .55), -70); { const m = 1 - faixa(g, .25, .85); pinta(malha, `translate3d(${((1 - m) * 30).toFixed(2)}%,0,0)`, m); if (m < .002) malha.style.visibility = 'hidden'; else malha.style.visibility = ''; }
+      if (fotoOk && naFoto !== g > 0) { naFoto = g > 0; foto.style.visibility = naFoto ? 'visible' : ''; vivo.style.visibility = naFoto ? 'hidden' : ''; }
       if (cartao) pinta(cartao, g ? `perspective(1200px) translate3d(${-90 * g}px,${-140 * g}px,${260 * g}px) rotateY(${50 * g}deg)` : '', innerWidth > 1120 ? 1 - faixa(g, .08, .4) : 1 - faixa(g, .02, .16));
       const gira = (e, R, ang) => pinta(e, ang === 0 && Math.abs(x - R.x) < .5 ? '' : `translate3d(${(x - R.x).toFixed(1)}px,${(y - R.y).toFixed(1)}px,0) perspective(${Math.round(R.h * 3)}px) scale(${(alt / R.h * (1 - .1 * funda)).toFixed(4)}) rotateY(${ang.toFixed(2)}deg) rotateX(${(7 * funda).toFixed(2)}deg)`, Math.abs(ang) >= 89.9 ? 0 : 1);
       gira(el, A, g < .5 ? -180 * g : -90); gira(quadro, B, g > .5 ? 180 * (1 - g) : 90); linhas(textoR, faixa(g, .55, 1), 70);
-      const n = i ? i - 1 + t : 0; apps.forEach((a, k) => cubo(a, lim((n - k) * 90, -90, 90), faces.offsetHeight, 'X', 60 * Math.sin((n % 1) * Math.PI))); escolhe(Math.round(n));
-      hero.classList.toggle('viva', g < .5); redes.classList.toggle('viva', g >= .5);
+      const n = i ? i - 1 + t : 0; apps.forEach((a, k) => cubo(a, lim((n - k) * 90, -90, 90), hF, 'X', 60 * Math.sin((n % 1) * Math.PI))); escolhe(Math.round(n));
+      el.style.visibility = g > .5 ? 'hidden' : ''; quadro.style.visibility = g < .5 ? 'hidden' : ''; hero.classList.toggle('viva', g < .5); redes.classList.toggle('viva', g >= .5);
     } });
   pl.primeiraAlta = true; pl.troca = v => { if (v) { quadro.append(faces); faces.append(...apps); } else { quadro.append(...apps); faces.remove(); atual = -1; escolhe(0); } };
   abas.forEach((b, i) => { b.addEventListener('click', () => pl.ligado && pl.vai(i + 1)); b.addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d && pl.ligado) pl.vai((i + d + 3) % 3 + 1); }); });
 }
 
 for (const s of $$('#central,#incluido')) {
-  const ps = $$('.prod', s); if (ps.length < 2) continue; const imgs = ps.map(p => $('.palco', p)), textos = ps.map(p => [...$(':scope>div', p).children]);
-  new Palco({ classe: 'produtos', cenas: ps, passos: ps.length, compasso: .95, ancoras: Object.fromEntries(ps.map((p, i) => [p.id, i]).filter(x => x[0])), pausa: () => [.24, .84], mede: s => { s.ult = null; },
-    desenha(i, t) { ps.forEach((p, k) => { const n = i + t - k, perto = Math.abs(n) < 1; p.classList.toggle('viva', Math.abs(n) < .5); cubo(imgs[k], lim(-n * 90, -90, 90), imgs[k].offsetWidth, 'Y', 160 * Math.sin(t * Math.PI)); linhas(textos[k], perto ? (n > 0 ? 1 - faixa(n, 0, .5) : faixa(n, -.5, 0)) : 0, n > 0 ? -50 : 50); }); } });
+  const ps = $$('.prod', s); if (ps.length < 2) continue; let L = 0; const imgs = ps.map(p => $('.palco', p)), textos = ps.map(p => [...$(':scope>div', p).children]);
+  new Palco({ classe: 'produtos', cenas: ps, passos: ps.length, compasso: .95, ancoras: Object.fromEntries(ps.map((p, i) => [p.id, i]).filter(x => x[0])), pausa: () => [.24, .84], mede: s => { s.ult = null; L = imgs[0].offsetWidth; },
+    desenha(i, t) { ps.forEach((p, k) => { const n = i + t - k, perto = Math.abs(n) < 1; p.classList.toggle('viva', Math.abs(n) < .5); cubo(imgs[k], lim(-n * 90, -90, 90), L, 'Y', 160 * Math.sin(t * Math.PI)); linhas(textos[k], perto ? (n > 0 ? 1 - faixa(n, 0, .5) : faixa(n, -.5, 0)) : 0, n > 0 ? -50 : 50); }); } });
 }
 
 /* ---------- entradas e saídas das outras partes: k é a posição do item na fila ---------- */
@@ -84,35 +87,41 @@ const ESTILOS = {
 };
 const FILA = [['.sec .centro>h2,.sec h2.centro,.sec.centro .w>h2,.sec .w>.lead,.cont h2,.casos h2', 'sobe'], ['.sec .centro>.lead', 'sobe'], ['.quatro .serv', 'leque'], ['.nums>div', 'moeda'], ['#como .cd', 'dobra'], ['#cards .cd', 'vira'], ['#posts .cd', 'levanta'], ['.chat', 'porta'], ['.noite .w>div:first-child', 'sobe'], ['.troca', 'sobe'], ['.abre img', 'recua'], ['.casos dl>div', 'sobe'], ['.etapas>li', 'moeda'], ['.linha>div', 'levanta'], ['.sec:not(#contato) dl>div', 'sobe'], ['.prod .palco', 'vira'], ['.hero .janela', 'recua']];
 let itens = [], extras = [];
-const junta = () => { itens.forEach(i => limpa(i.el)); const vistos = new Set(); itens = FILA.flatMap(([s, tipo]) => $$(s).filter(el => !vistos.has(el) && !el.closest('.trilho') && !el.closest('.cont form') && vistos.add(el)).map(el => ({ el, tipo, est: ESTILOS[tipo] }))); itens.forEach(i => { if (i.est.o) i.el.style.transformOrigin = i.est.o; }); };
+const junta = () => { itens.forEach(i => { limpa(i.el); i.el.style.willChange = ''; }); const vistos = new Set(); itens = FILA.flatMap(([s, tipo]) => $$(s).filter(el => !vistos.has(el) && !el.closest('.trilho') && !el.closest('.cont form') && vistos.add(el)).map(el => ({ el, tipo, est: ESTILOS[tipo] }))); itens.forEach(i => { if (i.est.o) i.el.style.transformOrigin = i.est.o; }); };
 const menta = $('.menta'); let palavras = []; if (menta && $('p', menta) && !$('p', menta).children.length) { const p = $('p', menta); const ts = p.textContent.split(' '); p.textContent = ''; ts.forEach((w, i) => { const s = document.createElement('span'); s.textContent = w; p.append(s, i < ts.length - 1 ? ' ' : ''); palavras.push(s); }); }
-const linha = $('.linha'), noite = $('.noite');
+const linha = $('.linha');
 
-let vista, tela, fim, y = scrollY, alvo = y, rodando = false, antes = 0, largura = 0, altura = 0;
+let vista, tela, fim, y = scrollY, alvo = y, antes = 0, largura = 0, altura = 0;
 const mede = () => {
   largura = innerWidth; altura = regua.offsetHeight; tela = altura; vista = tela - TOPO; palcos.forEach(p => p.mede(vista)); palcos.forEach(p => p.posiciona()); junta(); fim = raiz.scrollHeight - innerHeight;
   for (const i of itens) { i.top = topoDe(i.el); i.h = i.el.offsetHeight; } for (const i of itens) { const fila = itens.filter(j => j.tipo === i.tipo && Math.abs(j.top - i.top) < 6); i.k = fila.indexOf(i); i.n = fila.length; const a = tela * (.05 * i.k); i.a = i.top - tela * .97 + a; i.b = i.top - tela * .56 + a; if (i.b > fim - 8) { const d = i.b - fim + 8; i.a -= d; i.b -= d; } i.c = i.top + i.h - TOPO - vista * .3; i.d = i.top + i.h - TOPO - vista * .04; if (i.c < i.b) i.c = Math.min(i.d - 1, i.b); }
-  extras = []; if (menta) { const t = topoDe(menta), h = menta.offsetHeight; extras.push(v => { const q = faixa(v, t - tela * .82, t + h / 2 - tela * .5) * (palavras.length + 6); palavras.forEach((s, k) => s.style.setProperty('--o', mix(.22, 1, lim((q - k) / 6)).toFixed(2))); }); }
-  if (linha) { const t = topoDe(linha); extras.push(v => linha.style.setProperty('--ln', faixa(v, t - tela * .85, t - tela * .4).toFixed(3))); } if (noite) { const t = topoDe(noite), h = noite.offsetHeight; extras.push(v => { const e = 1 - macio(faixa(v, t - tela, t - tela * .35)), s = macio(faixa(v, t + h - TOPO - vista * .45, t + h - TOPO)), q = Math.max(e, s); noite.style.clipPath = q > .001 ? `inset(${(q * 7).toFixed(2)}% ${(q * 9).toFixed(2)}% round ${(q * 48).toFixed(0)}px)` : ''; }); }
+  extras = []; if (menta) { const t = topoDe(menta), h = menta.offsetHeight; extras.push(v => { const q = faixa(v, t - tela * .82, t + h / 2 - tela * .5) * (palavras.length + 6); palavras.forEach((s, k) => { const o = mix(.22, 1, Math.round(lim((q - k) / 6) * 8) / 8); if (s._o !== o) { s._o = o; s.style.opacity = o; } }); }); }
+  if (linha) { const t = topoDe(linha); extras.push(v => linha.style.setProperty('--ln', faixa(v, t - tela * .85, t - tela * .4).toFixed(3))); }
   desenha(y);
 };
 const desenha = v => {
   palcos.forEach(p => p.quadro(v));
-  for (const i of itens) { const e = i.est.e ? solta(faixa(v, i.a, i.b)) : 1, s = macio(faixa(v, i.c, i.d)), chave = e + s * 2; if (chave === i.u) continue; i.u = chave; if (s > 0) pinta(i.el, i.est.s(s, i.k, i.n), 1 - s); else if (e < 1) pinta(i.el, i.est.e(e, i.k, i.n), lim(e * 1.6)); else limpa(i.el); }
+  for (const i of itens) { const e = i.est.e ? solta(faixa(v, i.a, i.b)) : 1, s = macio(faixa(v, i.c, i.d)), chave = e + s * 2; if (chave === i.u) continue; i.u = chave; const mexe = s > 0 && s < 1 || e > 0 && e < 1; if (mexe !== i.m) { i.m = mexe; i.el.style.willChange = mexe ? 'transform,opacity' : ''; } if (s > 0) pinta(i.el, i.est.s(s, i.k, i.n), 1 - s); else if (e < 1) pinta(i.el, i.est.e(e, i.k, i.n), lim(e * 1.6)); else limpa(i.el); }
   extras.forEach(f => f(v));
 };
-const roda = agora => { const dt = Math.min(64, agora - antes); antes = agora; const d = alvo - y; y = Math.abs(d) < .4 || Math.abs(d) > tela * 3 ? alvo : y + d * (1 - Math.exp(-dt / 85)); desenha(y); if (y !== alvo) requestAnimationFrame(roda); else rodando = false; };
-const rolou = () => { alvo = scrollY; if (!rodando) { rodando = true; antes = performance.now(); requestAnimationFrame(roda); } };
+/* ---------- rolagem: a rodinha do mouse desliza (Lenis); toque, teclado e barra seguem o navegador ---------- */
+const desliza = window.Lenis && matchMedia('(hover:hover) and (pointer:fine)').matches ? new Lenis({ lerp: .105, wheelMultiplier: 1, smoothWheel: true, prevent: n => !!n.closest?.('dialog,textarea,select') }) : null;
+const roda = agora => {
+  const dt = Math.min(50, agora - antes); antes = agora; desliza?.raf(agora); alvo = scrollY;
+  if (alvo !== y) { const d = alvo - y, direto = desliza?.isScrolling === 'smooth' || Math.abs(d) < .5 || Math.abs(d) > tela * 3; y = direto ? alvo : y + d * (1 - Math.exp(-dt / 55)); desenha(y); }
+  requestAnimationFrame(roda);
+};
+requestAnimationFrame(t => { antes = t; roda(t); });
+const irPara = (y, ja) => ja ? (desliza ? desliza.scrollTo(y, { immediate: true, force: true }) : scrollTo({ top: y, behavior: 'instant' })) : desliza ? desliza.scrollTo(y, { duration: 1.1 }) : scrollTo({ top: y, behavior: 'smooth' });
 
 /* ---------- links internos, teclado e medidas ---------- */
 const acha = id => { for (const p of palcos) if (p.ligado && id in p.ancoras) return [p, p.ancoras[id]]; };
-document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'), r = a && acha(a.hash.slice(1)); if (!r || e.ctrlKey || e.metaKey) return; e.preventDefault(); history.pushState(null, '', a.hash); r[0].vai(r[1]); });
-const daHash = () => { const id = location.hash.slice(1), r = id && acha(id); if (r) r[0].vai(r[1], 'instant'); else if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }); };
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'), id = a?.hash.slice(1), r = a && acha(id), d = a && document.getElementById(id); if (!r && !d || a.classList.contains('pula') || e.ctrlKey || e.metaKey) return; e.preventDefault(); history.pushState(null, '', a.hash); if (id === 'topo') irPara(0); else if (r) r[0].vai(r[1]); else irPara(topoDe(d) - 96); });
+const daHash = () => { const id = location.hash.slice(1), r = id && acha(id); if (r) r[0].vai(r[1], 'instant'); else if (id && document.getElementById(id)) irPara(topoDe(document.getElementById(id)) - 96, true); };
 addEventListener('popstate', daHash);
 document.addEventListener('focusin', e => { if (!e.target.matches(':focus-visible')) return; for (const p of palcos) { if (!p.ligado) continue; const i = p.cenas.findIndex(c => c.contains(e.target)); if (i >= 0 && !p.cenas[i].classList.contains('viva')) p.vai(i); } });
 const cartoes = $('#cards'); if (cartoes) new MutationObserver(() => { mede(); [...cartoes.children].forEach((c, k) => c.animate([{ transform: P + 'rotateY(-88deg)', opacity: 0 }, { transform: P + 'rotateY(0)', opacity: 1 }], { duration: 520, delay: k * 90, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' })); }).observe(cartoes, { childList: true });
-addEventListener('scroll', rolou, { passive: true });
 let espera; const refaz = () => { clearTimeout(espera); espera = setTimeout(() => { if (innerWidth !== largura || regua.offsetHeight !== altura) mede(); }, 120); }; addEventListener('resize', refaz);
-mede(); if (location.hash) daHash(); document.fonts.ready.then(() => { mede(); if (location.hash && !performance.getEntriesByType('navigation')[0]?.type.includes('back')) daHash(); }); addEventListener('load', mede);
-window.NEOMovimento = { palcos, mede, desenha: v => { y = alvo = v; desenha(v); } };
+mede(); setTimeout(() => location.hash && daHash()); document.fonts.ready.then(() => { mede(); if (location.hash && !performance.getEntriesByType('navigation')[0]?.type.includes('back')) daHash(); }); addEventListener('load', mede);
+window.NEOMovimento = { palcos, mede, desliza, desenha: v => { y = alvo = v; desenha(v); } };
 })();
