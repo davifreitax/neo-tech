@@ -12,10 +12,10 @@ html.mv{scroll-behavior:auto}
 .mv .hero::before{display:none}.malha{position:absolute;left:60%;right:0;top:0;bottom:0;background:var(--malha);border-radius:18px 0 0 0;pointer-events:none}
 .janela{position:relative}.foto{position:absolute;inset:0;width:100%;height:100%;visibility:hidden;border-radius:inherit}
 .perto .malha,.perto .janela,.perto .solto,.perto .quadro,.perto .faces .app,.perto .cena .palco,.perto .hero .w>div:first-child>*{will-change:transform,opacity}
-.abertura #redes{padding:0;display:grid;place-items:center;z-index:1}
-.abertura #redes .w{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);grid-template-areas:"t q" "a q" "m q";column-gap:72px;row-gap:24px;align-items:center;align-content:center}
-.abertura #redes h2{grid-area:t;text-align:left;font-size:clamp(32px,3.3vw,46px);align-self:end}.abertura #redes .duo{display:contents}
-.abertura #redes .quadro{grid-area:q}.abertura #redes [role=tablist]{grid-area:a}.abertura #redes .mais{grid-area:m;margin:0;text-align:left;align-self:start}
+.abertura #trabalho{padding:0;display:grid;place-items:center;z-index:1}
+.abertura #trabalho .w{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);grid-template-areas:"t q" "a q" "m q";column-gap:72px;row-gap:24px;align-items:center;align-content:center}
+.abertura #trabalho h2{grid-area:t;text-align:left;font-size:clamp(32px,3.3vw,46px);align-self:end}.abertura #trabalho .duo{display:contents}
+.abertura #trabalho .quadro{grid-area:q}.abertura #trabalho [role=tablist]{grid-area:a}.abertura #trabalho .mais{grid-area:m;margin:0;text-align:left;align-self:start}
 .abertura .aba{margin-bottom:8px;padding:15px 22px;transition:box-shadow .3s,background .3s}.abertura .aba h3{margin:0;font-size:22px}
 .abertura .aba p{display:grid;max-height:0;opacity:0;overflow:hidden;transition:max-height .45s,opacity .3s,margin .3s}.abertura .aba[aria-selected=true] p{max-height:120px;opacity:1;margin-top:8px}
 .faces{position:relative;height:420px}.faces .app,.faces .app[hidden]{display:block;position:absolute;inset:0;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -28,16 +28,16 @@ html.mv{scroll-behavior:auto}
 
 @media(max-width:1120px){.malha{display:none}.perto .janela{will-change:auto}.perto .vit{will-change:transform,opacity}
   .abertura .hero.cena .w{align-content:start}
-  .abertura #redes .w{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "q" "a" "m";row-gap:14px}.abertura #redes h2{text-align:center}.abertura #redes .mais{text-align:center}
-  .abertura #redes .quadro{padding:22px 0;width:100%;max-width:640px;justify-self:center}.abertura #redes [role=tablist]{width:100%;max-width:640px;justify-self:center}
+  .abertura #trabalho .w{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "q" "a" "m";row-gap:14px}.abertura #trabalho h2{text-align:center}.abertura #trabalho .mais{text-align:center}
+  .abertura #trabalho .quadro{padding:22px 0;width:100%;max-width:640px;justify-self:center}.abertura #trabalho [role=tablist]{width:100%;max-width:640px;justify-self:center}
   .abertura .aba{margin:0}.abertura .aba[aria-selected=false]{display:none}
   .produtos .prod{gap:28px;max-width:640px;margin-inline:auto!important}
 }
 @media(max-width:760px){
-  .abertura #redes h2{font-size:27px}.abertura #redes .faces{height:292px}.abertura #redes .faces .app{min-height:0;padding:1.2em;font-size:11px}.abertura #redes .fatos{display:none}.abertura #redes .mapa svg{width:100%!important}
-  .abertura #redes .quadro .tb td,.abertura #redes .quadro .tb th{padding:.6em .4em}.abertura .ev{padding:.5em 0}.abertura .faces #p1{display:flex;flex-direction:column}.abertura .faces #mapa{margin:auto 0}
+  .abertura #trabalho h2{font-size:27px}.abertura #trabalho .faces{height:292px}.abertura #trabalho .faces .app{min-height:0;padding:1.2em;font-size:11px}
+  .abertura #trabalho .quadro .tb td,.abertura #trabalho .quadro .tb th{padding:.6em .4em}.abertura .ev{padding:.5em 0}
   .abertura .aba{padding:12px 18px}.abertura .aba h3{font-size:20px}.abertura .aba p{font-size:16px;line-height:1.45}
-  .abertura #redes .mais .bt{min-height:44px;font-size:16px;padding:6px 18px}
+  .abertura #trabalho .mais .bt{min-height:44px;font-size:16px;padding:6px 18px}
   .produtos .prod{gap:18px;align-content:start;padding-top:14px}.produtos .palco{aspect-ratio:auto;height:clamp(150px,28svh,290px)}.produtos .prod h3{font-size:29px}.produtos .prod .s{font-size:17px!important;line-height:1.4;margin:6px 0 8px}.produtos .ck li{padding:3px 0;font-size:16px;line-height:1.35}.produtos .prod div>p:last-child:not(.s){margin-top:12px!important}
 }
 @media(min-width:861px) and (max-width:1120px){.produtos .prod{grid-template-columns:1fr 1fr;gap:40px;max-width:none}}

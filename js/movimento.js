@@ -44,14 +44,14 @@ class Palco {
 const linhas = (els, t, dy) => els.forEach((e, k) => { const q = solta(faixa(t, k * .12, .55 + k * .12)); pinta(e, q > .999 ? '' : `translate3d(0,${(dy * (1 - q)).toFixed(1)}px,0)`, q); });
 const cubo = (el, ang, tam, eixo, longe = 0) => { const some = Math.abs(ang) > 89.5; if (el._some !== some) { el._some = some; el.style.visibility = some ? 'hidden' : 'visible'; } if (some) return; pinta(el, Math.abs(ang) < .01 ? '' : `perspective(1700px) translateZ(${(-tam / 2 - longe).toFixed(1)}px) rotate${eixo}(${ang.toFixed(2)}deg) translateZ(${tam / 2}px)`); };
 
-const hero = $('.hero'), redes = $('#redes');
+const hero = $('.hero'), redes = $('#trabalho');
 if (hero && redes) {
   const quadro = $('.quadro', redes), apps = $$('.app', quadro), faces = document.createElement('div'), abas = $$('.aba', redes), textoH = [...$('.w>div', hero).children], cartao = $('.solto', hero); faces.className = 'faces'; let A, B, el, atual = -1, hF = 0, foto = null, fotoOk = false; const malha = document.createElement('div'); malha.className = 'malha'; hero.prepend(malha);
-  if (innerWidth > 760) { foto = new Image(); foto.className = 'foto'; foto.alt = ''; foto.src = 'assets/neo-central-painel.webp'; foto.decode().then(() => { fotoOk = true; pl.ult = null; }, () => {}); $('.janela', hero).append(foto); }
-  const vivo = $('.janela .nc', hero); let naFoto = false;
+  if (innerWidth > 760) { foto = new Image(); foto.className = 'foto'; foto.alt = ''; foto.src = 'assets/equipe-ia.webp'; foto.decode().then(() => { fotoOk = true; pl.ult = null; }, () => {}); $('.janela', hero).append(foto); }
+  const vivo = $('.janela .pn', hero); let naFoto = false;
   const textoR = [$('h2', redes), $('[role=tablist]', redes), $('.mais', redes)];
   const escolhe = n => { if (n === atual) return; atual = n; abas.forEach((b, i) => { b.setAttribute('aria-selected', i === n); b.tabIndex = i === n ? 0 : -1; apps[i].hidden = i !== n; }); };
-  const pl = new Palco({ classe: 'abertura', cenas: [hero, redes], passos: 4, compasso: .95, ancoras: { redes: 1 }, pausa: i => i ? [.22, .82] : [.02, .86],
+  const pl = new Palco({ classe: 'abertura', cenas: [hero, redes], passos: 4, compasso: .95, ancoras: { trabalho: 1 }, pausa: i => i ? [.22, .82] : [.02, .86],
     mede(s) { const f = s.fixo.getBoundingClientRect(), r = e => { const q = e.getBoundingClientRect(); return { x: q.left - f.left + q.width / 2, y: q.top - f.top + q.height / 2, w: q.width, h: q.height }; }; el = innerWidth > 1120 ? $('.janela', hero) : $('.vit', hero); A = r(el); B = r(quadro); hF = faces.offsetHeight; atual = -1; s.ult = null; },
     desenha(i, t) {
       const g = i ? 1 : t, x = mix(A.x, B.x, g), y = mix(A.y, B.y, g), alt = mix(A.h, B.h, g), funda = Math.sin(g * Math.PI);
@@ -67,7 +67,7 @@ if (hero && redes) {
   abas.forEach((b, i) => { b.addEventListener('click', () => pl.ligado && pl.vai(i + 1)); b.addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d && pl.ligado) pl.vai((i + d + 3) % 3 + 1); }); });
 }
 
-for (const s of $$('#central,#incluido')) {
+for (const s of $$('#servicos')) {
   const ps = $$('.prod', s); if (ps.length < 2) continue; let L = 0; const imgs = ps.map(p => $('.palco', p)), textos = ps.map(p => [...$(':scope>div', p).children]);
   new Palco({ classe: 'produtos', cenas: ps, passos: ps.length, compasso: .95, ancoras: Object.fromEntries(ps.map((p, i) => [p.id, i]).filter(x => x[0])), pausa: () => [.24, .84], mede: s => { s.ult = null; L = imgs[0].offsetWidth; },
     desenha(i, t) { ps.forEach((p, k) => { const n = i + t - k, perto = Math.abs(n) < 1; p.classList.toggle('viva', Math.abs(n) < .5); cubo(imgs[k], lim(-n * 90, -90, 90), L, 'Y', 160 * Math.sin(t * Math.PI)); linhas(textos[k], perto ? (n > 0 ? 1 - faixa(n, 0, .5) : faixa(n, -.5, 0)) : 0, n > 0 ? -50 : 50); }); } });
@@ -85,7 +85,7 @@ const ESTILOS = {
   sobe: { e: q => `translate3d(0,${(1 - q) * 56}px,0)`, s: q => `translate3d(0,${-36 * q}px,0) scale(${1 - .04 * q})` },
   recua: { s: q => P + `translateY(${40 * q}px) rotateX(${30 * q}deg) scale(${1 - .16 * q})` },
 };
-const FILA = [['.sec .centro>h2,.sec h2.centro,.sec.centro .w>h2,.sec .w>.lead,.cont h2,.casos h2', 'sobe'], ['.sec .centro>.lead', 'sobe'], ['.quatro .serv', 'leque'], ['.nums>div', 'moeda'], ['#como .cd', 'dobra'], ['#cards .cd', 'vira'], ['#posts .cd', 'levanta'], ['.chat', 'porta'], ['.noite .w>div:first-child', 'sobe'], ['.troca', 'sobe'], ['.abre img', 'recua'], ['.casos dl>div', 'sobe'], ['.etapas>li', 'moeda'], ['.linha>div', 'levanta'], ['.sec:not(#contato) dl>div', 'sobe'], ['.prod .palco', 'vira'], ['.hero .janela', 'recua']];
+const FILA = [['.sec .centro>h2,.sec h2.centro,.sec.centro .w>h2,.sec .w>.lead,.cont h2,.casos h2', 'sobe'], ['.sec .centro>.lead', 'sobe'], ['.quatro .serv', 'leque'], ['.nums>div', 'moeda'], ['#como .cd', 'dobra'], ['#cards .cd', 'vira'], ['#posts .cd', 'levanta'], ['.rs', 'porta'], ['.noite .w>div:first-child', 'sobe'], ['.troca', 'sobe'], ['.abre img', 'recua'], ['.casos dl>div', 'sobe'], ['.etapas>li', 'moeda'], ['.linha>div', 'levanta'], ['.sec:not(#contato) dl>div', 'sobe'], ['.prod .palco', 'vira'], ['.hero .janela', 'recua']];
 let itens = [], extras = [];
 const junta = () => { itens.forEach(i => { limpa(i.el); i.el.style.willChange = ''; }); const vistos = new Set(); itens = FILA.flatMap(([s, tipo]) => $$(s).filter(el => !vistos.has(el) && !el.closest('.trilho') && !el.closest('.cont form') && vistos.add(el)).map(el => ({ el, tipo, est: ESTILOS[tipo] }))); itens.forEach(i => { if (i.est.o) i.el.style.transformOrigin = i.est.o; }); };
 const menta = $('.menta'); let palavras = []; if (menta && $('p', menta) && !$('p', menta).children.length) { const p = $('p', menta); const ts = p.textContent.split(' '); p.textContent = ''; ts.forEach((w, i) => { const s = document.createElement('span'); s.textContent = w; p.append(s, i < ts.length - 1 ? ' ' : ''); palavras.push(s); }); }
@@ -97,7 +97,7 @@ const mede = () => {
   for (const i of itens) { i.top = topoDe(i.el); i.h = i.el.offsetHeight; } for (const i of itens) { const fila = itens.filter(j => j.tipo === i.tipo && Math.abs(j.top - i.top) < 6); i.k = fila.indexOf(i); i.n = fila.length; const a = tela * (.05 * i.k); i.a = i.top - tela * .97 + a; i.b = i.top - tela * .56 + a; if (i.b > fim - 8) { const d = i.b - fim + 8; i.a -= d; i.b -= d; } i.c = i.top + i.h - TOPO - vista * .3; i.d = i.top + i.h - TOPO - vista * .04; if (i.c < i.b) i.c = Math.min(i.d - 1, i.b); }
   extras = []; if (menta) { const t = topoDe(menta), h = menta.offsetHeight; extras.push(v => { const q = faixa(v, t - tela * .82, t + h / 2 - tela * .5) * (palavras.length + 6); palavras.forEach((s, k) => { const o = mix(.22, 1, Math.round(lim((q - k) / 6) * 8) / 8); if (s._o !== o) { s._o = o; s.style.opacity = o; } }); }); }
   if (linha) { const t = topoDe(linha); extras.push(v => linha.style.setProperty('--ln', faixa(v, t - tela * .85, t - tela * .4).toFixed(3))); }
-  desenha(y);
+  desliza?.resize(); desenha(y);
 };
 const desenha = v => {
   palcos.forEach(p => p.quadro(v));
