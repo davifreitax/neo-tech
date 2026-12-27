@@ -1,7 +1,13 @@
 // NEO TECH: movimento ao rolar, em todas as páginas. A rolagem é a normal do navegador; aqui só se lê a posição.
 // Palco = trecho que fica parado na tela enquanto uma cena dá lugar à outra na mesma posição.
 (() => {
-if (matchMedia('(prefers-reduced-motion:reduce)').matches || !CSS.supports('overflow', 'clip')) return;
+if (!CSS.supports('overflow', 'clip')) return;
+// Muito Windows vem com os efeitos de animação desligados só por desempenho. Nesses aparelhos o movimento roda, com um botão para parar.
+if (matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  let parado = false; try { parado = localStorage.getItem('neotech-animacoes') === 'nao'; } catch {}
+  const b = document.createElement('button'); b.className = 'anima'; b.type = 'button'; b.textContent = parado ? 'Ativar animações' : 'Parar animações';
+  b.onclick = () => { try { localStorage.setItem('neotech-animacoes', parado ? 'sim' : 'nao'); } catch {} location.reload(); }; document.body.append(b); if (parado) return;
+}
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, faixa = (v, a, b) => lim((v - a) / (b - a)), macio = t => t * t * (3 - 2 * t), solta = t => 1 - (1 - t) ** 3;
 const TOPO = 84, raiz = document.documentElement; raiz.classList.add('mv');
