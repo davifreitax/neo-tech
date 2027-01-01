@@ -1,0 +1,23 @@
+/* RASCUNHO: só a mecânica. Troque cores, letras, medidas e composição para cada negócio. */
+:root{--fundo:#1b2330;--meio:#4a6a8c;--luz:#d6e6f5;--px:clamp(20px,4.2vw,84px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{overflow-x:hidden;background:var(--fundo)}body{overflow-x:clip;color:#fff;font:400 18px/1.55 system-ui,sans-serif}
+:focus-visible{outline:2px solid var(--luz);outline-offset:4px}
+#mundo{position:fixed;inset:0;width:100%;height:100lvh;z-index:0;pointer-events:none}
+/* círculo de cor da troca de cena: metade do tamanho, ampliado até 2x, para a borda sair macia sem desfoque */
+.tinta{position:fixed;z-index:0;border-radius:50%;pointer-events:none;visibility:hidden;transform:scale(0);will-change:transform}
+#som,.liga-movimento{position:fixed;z-index:9;bottom:16px;min-height:44px;padding:0 16px;border:1px solid;border-radius:24px;background:var(--fundo);color:#fff;font:inherit;font-size:15px;cursor:pointer}#som{right:16px}.liga-movimento{left:16px}
+/* camadas: mundo 0, texto atrás do objeto 1, objeto 2, texto na frente 3. Não crie contexto de empilhamento nas seções. */
+#objeto{position:fixed;left:50%;top:50%;z-index:2;pointer-events:none;will-change:transform}
+#objeto .corpo{position:absolute;transform:translate(-50%,-50%);display:grid;grid-template:100% / auto}#objeto img,#objeto .brilho{grid-area:1/1;display:block;height:100%;width:auto;max-width:none}
+#objeto .brilho{width:100%;mix-blend-mode:screen}
+#objeto .sombra{position:absolute;border-radius:50%;background:#000;filter:blur(24px);opacity:.4}
+main{position:relative}section{position:relative}
+.atras{position:relative;z-index:1}#topo h1{max-width:min(48vw,900px)}#gesto,#fichas,#convite h2{z-index:3}
+#topo{height:100svh;padding:14vh var(--px)}h1,h2{font-size:clamp(44px,8vw,150px);line-height:1;text-wrap:balance}
+#gesto{position:absolute;left:50%;bottom:6vh;transform:translateX(-50%);min-height:48px;padding:0 26px;border:1px solid;border-radius:40px;background:none;color:inherit;font:inherit;cursor:pointer}
+#destaques{height:400vh}.palco{position:sticky;top:0;height:100svh;overflow:clip}
+#fichas{position:absolute;left:var(--px);bottom:10vh;width:min(36ch,70vw);height:200px}.ficha{position:absolute;bottom:0;visibility:hidden}.ficha h3{font-size:clamp(32px,4vw,70px);line-height:1.05}
+#convite{height:100svh;display:grid;place-items:center;text-align:center;padding:var(--px)}#convite h2{position:relative}
+.sobe{overflow:clip;overflow-clip-margin:.1em;padding-bottom:.15em}
+@media(max-width:760px){#topo h1{max-width:none}#topo{padding-top:11vh}#som{top:12px;bottom:auto}}
