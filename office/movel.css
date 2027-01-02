@@ -33,3 +33,11 @@ main{flex:1 1 0;min-height:64px;overflow-y:auto;padding:6px 14px 16px;overscroll
 @media(min-width:760px){.casa{max-width:none}main,.cartoes,.comp{width:100%;max-width:720px;margin-left:auto;margin-right:auto}.palco{flex-basis:50dvh}.folha section{width:100%;max-width:640px;margin:0 auto}}@media(max-height:560px){.palco{flex-basis:30dvh}}@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 .caminho{font:12.5px/1.5 var(--mono);color:var(--t2);overflow-wrap:anywhere;margin-bottom:10px}
 .form select{width:100%;appearance:none;-webkit-appearance:none;background:var(--poco);color:var(--t);border:1px solid var(--b2);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px}
+
+.mini{width:42px;height:42px;border-radius:9px;background:var(--p3);display:grid;place-items:center;overflow:hidden;flex:none;color:var(--t3)}.mini img{width:100%;height:100%;object-fit:cover;display:block}.mini.gr{width:auto;height:240px;min-width:150px;border-radius:12px}.mini.gr img{width:auto}.fitas{display:flex;gap:8px;overflow-x:auto}
+.dias{display:flex;gap:6px;margin-top:9px}.dias button{width:36px;height:36px;border-radius:50%;background:var(--p3);color:var(--t2);font-weight:500}.dias button.on{background:#f1f2f4;color:#101114}
+.par{display:flex;align-items:center;gap:9px;margin-top:9px;color:var(--t2)}.par input{width:auto!important}.par input[type=number]{width:76px!important}.par.lar{margin:0}.par.lar input{flex:1;min-width:0}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:7px;max-height:300px;overflow:auto}.grade button{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:1;border:2px solid transparent}.grade .mini{width:100%;height:100%;border-radius:7px}.grade .on{border-color:#f1f2f4}.grade .on:after{content:attr(data-n);position:absolute;top:5px;right:5px;min-width:20px;height:20px;border-radius:10px;background:#f1f2f4;color:#101114;font:600 12px/20px var(--mono);text-align:center}
+.marca{display:flex;gap:10px;align-items:flex-start;color:var(--t2);font-size:13px}.marca input{margin-top:3px;flex:none}.solto{white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+input[type=date],input[type=time]{color-scheme:dark}
+.con{justify-items:stretch}.con .cp small{color:var(--t3);font-size:13px}.con .sec{margin:0}
